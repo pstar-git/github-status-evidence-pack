@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "node": "v24.11.1",
+  "byteSha256": "0e76e60dd33f1b63989a0e6489ccb685f26b1b752994f1c9d529ac0b59a49e3c",
+  "stateRoot": "sha256-4395ef50d3338a0aad8920f55f0dea0b8f1ff699c04700d4e3e17f93937f6cd0",
+  "fixtureSha256": "e4718b2e330c2677179e292ac56a248bac7ca1874d0dd7ea612feeba3a54ddf9",
+  "cases": [
+    {
+      "id": "known-zero",
+      "query": "coerce null zero",
+      "match": "all",
+      "hitCount": 1,
+      "receiptId": "qr_820f4956cf0c445c8fa03229",
+      "querySucceeded": true,
+      "checksPassed": true,
+      "checkedHits": [
+        {
+          "objectId": "sha256-001ea2e3b3ef471e843112db2485cc9283b604c7f91eba65cfea41211b842f8d",
+          "source": "skills/known-zero/SKILL.md",
+          "start": 0,
+          "end": 1466,
+          "exactExcerpt": true,
+          "guidanceSentence": true,
+          "excerpt": "source: skills/known-zero/SKILL.md\nlocator: lines 6-28\n\n# Known zero and unknown evidence\n\nA status assistant must distinguish a successful empty page from a failed request.\nThe string \"0\" in a toolbar, an HTTP error, a connection reset, and a missing body\ndo not establish zero issues or pull requests. Record pageCount and totalCount as\nnull when the body has not been established. Never coerce null to zero in a report.\n\nThe offline contract in this pack accepts one saved public REST list observation.\nIt requires a supported api.github.com repository list URL, an ISO UTC capture\ntime, HTTP 200, an array body, and a positive safe integer number for every item.\nA Boolean number, zero, a fractional number, duplicate number, null item, or\nobject body makes the entire observation unknown. Optional titles, assignments,\nand links are not inferred when absent. The model returns only observed numbers.\n\nExample: HTTP 200 and body [] means pageCount=0. With a confirmed first and only\npage, totalCount=0. HTTP 403 and {\"message\":\"rate limit\"} means both counts=null.\nThe latter must be reported as \"status unknown; request failed\", with its error\nevidence retained separately. Retrying does not rewrite the failed capture.\n\nRun `npm test` for synthetic known-zero, request-error, and malformed-body cases.\nThis contract validates supplied structure; it does not authenticate an HTTP\ncapture or support GitHub HTML, GraphQL, search results, or private repositories."
+        }
+      ],
+      "integrity": "record-and-replay",
+      "authorization": "allow",
+      "semanticOutcome": "expected-guidance",
+      "commands": {
+        "export": 0,
+        "verify": 0,
+        "cite": 0
+      }
+    },
+    {
+      "id": "page-boundary",
+      "query": "Link header capture",
+      "match": "all",
+      "hitCount": 1,
+      "receiptId": "qr_5e38fffc580640cd8ed882b6",
+      "querySucceeded": true,
+      "checksPassed": true,
+      "checkedHits": [
+        {
+          "objectId": "sha256-0688e4d0d770db85521088b482c5598a3b66318560d1dc935b8d28f185c2c378",
+          "source": "skills/page-boundary/SKILL.md",
+          "start": 0,
+          "end": 1414,
+          "exactExcerpt": true,
+          "guidanceSentence": true,
+          "excerpt": "source: skills/page-boundary/SKILL.md\nlocator: lines 6-28\n\n# Page boundary and query totals\n\nOne page is evidence of the items returned on that page. A visible pageCount is\nnot automatically the query total. Preserve the request URL, observedAt, page\nnumber, and whether a next page was established from the capture. Do not guess\nnext=false from a failed or omitted Link-header capture.\n\nThe offline model's totalCount is defined only for a first page with a confirmed\nnext=false. A first page with next=true is partial. A final page with page=3 and\nnext=false is also partial: pages one and two are absent from this observation.\nMissing or invalid page metadata leaves completeness unknown while retaining a\nvalid pageCount. An unrelated totalCount field in a caller's JSON is ignored.\n\nEven complete means complete for this supplied single response and query, at the\nclaimed capture time. It does not establish the current state of a repository.\nThe model does not aggregate multiple pages. If a collector later adds that\nfeature, it must bind the same endpoint and filters, retain each raw capture,\ndetect duplicate/missing pages, and describe changes during pagination.\n\nExample: page=1,next=true,25 observed entries yields pageCount=25,totalCount=null.\npage=4,next=false,2 observed entries yields pageCount=2,totalCount=null. Never\nannounce \"the repository has two open PRs\" from the second observation alone."
+        }
+      ],
+      "integrity": "record-and-replay",
+      "authorization": "allow",
+      "semanticOutcome": "expected-guidance",
+      "commands": {
+        "export": 0,
+        "verify": 0,
+        "cite": 0
+      }
+    },
+    {
+      "id": "endpoint-semantics",
+      "query": "bounty funded",
+      "match": "all",
+      "hitCount": 1,
+      "receiptId": "qr_8ba9250569ce4345aa0be99d",
+      "querySucceeded": true,
+      "checksPassed": true,
+      "checkedHits": [
+        {
+          "objectId": "sha256-53a33bce9f7a3d96fda9a863957fb171f7bbb945d4500052b40e4da6f71615f4",
+          "source": "skills/endpoint-semantics/SKILL.md",
+          "start": 0,
+          "end": 1410,
+          "exactExcerpt": true,
+          "guidanceSentence": true,
+          "excerpt": "source: skills/endpoint-semantics/SKILL.md\nlocator: lines 6-27\n\n# Endpoint semantics and bounded claims\n\nGitHub's repository issues list endpoint can include pull requests. Count its\narray entries as endpoint results. Do not label that number \"pure issues\".\nThe pulls list endpoint has a different result scope. Preserve state, labels,\nassignee, and other query filters in the source URL when preparing evidence.\nTwo lists with different filters do not provide an exhaustive repository view.\n\nThis pack deliberately does not remove entries with pull_request metadata from\nan issues response. It returns endpoint=issues and the original observed number\nsequence. A downstream assistant must choose its wording to match that scope.\n\nAn open issue is a workflow state. It does not show that a bounty remains funded,\nthat an existing PR is absent, that a maintainer has accepted an entrant, or that\nthe entrant will receive money. Those are separate claims requiring original\nterms and explicit maintainer evidence. A useful report says what it observed,\nthe observation time, what is missing, and the next read that resolves the gap.\n\nOfficial reference: https://docs.github.com/en/rest/issues/issues#list-repository-issues\nOfficial pagination guide: https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api\nThe executable fixtures are synthetic and do not describe any real maintainer."
+        }
+      ],
+      "integrity": "record-and-replay",
+      "authorization": "allow",
+      "semanticOutcome": "expected-guidance",
+      "commands": {
+        "export": 0,
+        "verify": 0,
+        "cite": 0
+      }
+    },
+    {
+      "id": "no-evidence",
+      "query": "xylophone marmalade quasars",
+      "match": "none",
+      "hitCount": 0,
+      "receiptId": "qr_af906512251847088556ba98",
+      "querySucceeded": true,
+      "checksPassed": true,
+      "checkedHits": [],
+      "integrity": "record-and-replay",
+      "authorization": "allow",
+      "semanticOutcome": "no-evidence",
+      "commands": {
+        "export": 0,
+        "verify": 0,
+        "cite": 0
+      }
+    },
+    {
+      "id": "partial-match",
+      "query": "coerce marmalade",
+      "match": "partial",
+      "hitCount": 1,
+      "receiptId": "qr_6f7f4cd608314e308c85ee4f",
+      "querySucceeded": true,
+      "checksPassed": true,
+      "checkedHits": [
+        {
+          "objectId": "sha256-001ea2e3b3ef471e843112db2485cc9283b604c7f91eba65cfea41211b842f8d",
+          "source": "skills/known-zero/SKILL.md",
+          "start": 0,
+          "end": 1466,
+          "exactExcerpt": true,
+          "guidanceSentence": true,
+          "excerpt": "source: skills/known-zero/SKILL.md\nlocator: lines 6-28\n\n# Known zero and unknown evidence\n\nA status assistant must distinguish a successful empty page from a failed request.\nThe string \"0\" in a toolbar, an HTTP error, a connection reset, and a missing body\ndo not establish zero issues or pull requests. Record pageCount and totalCount as\nnull when the body has not been established. Never coerce null to zero in a report.\n\nThe offline contract in this pack accepts one saved public REST list observation.\nIt requires a supported api.github.com repository list URL, an ISO UTC capture\ntime, HTTP 200, an array body, and a positive safe integer number for every item.\nA Boolean number, zero, a fractional number, duplicate number, null item, or\nobject body makes the entire observation unknown. Optional titles, assignments,\nand links are not inferred when absent. The model returns only observed numbers.\n\nExample: HTTP 200 and body [] means pageCount=0. With a confirmed first and only\npage, totalCount=0. HTTP 403 and {\"message\":\"rate limit\"} means both counts=null.\nThe latter must be reported as \"status unknown; request failed\", with its error\nevidence retained separately. Retrying does not rewrite the failed capture.\n\nRun `npm test` for synthetic known-zero, request-error, and malformed-body cases.\nThis contract validates supplied structure; it does not authenticate an HTTP\ncapture or support GitHub HTML, GraphQL, search results, or private repositories."
+        }
+      ],
+      "integrity": "record-and-replay",
+      "authorization": "allow",
+      "semanticOutcome": "partial-evidence",
+      "commands": {
+        "export": 0,
+        "verify": 0,
+        "cite": 0
+      }
+    }
+  ],
+  "limits": "Source/content assertions and portable receipt replay are separate checks. None and partial are not confirmed answers."
+}

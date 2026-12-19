@@ -62,6 +62,7 @@ npm run build --workspace @knolo/exchange
 cd ../github-status-evidence-pack
 npm run build
 npm run verify
+npm run verify:retrieval
 ```
 
 Set `KNOLO_REPO` to an absolute checkout path if it is not the adjacent
@@ -109,6 +110,28 @@ and `tests.stdout.txt` record the offline checks.
 A receipt proves integrity and query replay against this guidance. It does
 not prove a live GitHub status or the truth of a supplied capture. This is a
 competition submission, not an accepted contribution, award, or payment.
+
+## Verify the actual retrieved guidance
+
+`npm run verify:retrieval` adds five real MCP query cases against the committed
+image. Three questions must return one matching source and the expected guidance
+sentence in the same excerpt. The smoke independently opens the pinned image,
+checks the object's source metadata, and reconstructs the exact returned byte
+range. Every case separately exports, verifies, and cites a redacted receipt.
+
+| Query | Required retrieval outcome |
+| --- | --- |
+| `coerce null zero` | `all`, known-zero guidance, including "Never coerce null to zero in a report." |
+| `Link header capture` | `all`, page-boundary guidance, including the instruction about omitted Link-header capture |
+| `bounty funded` | `all`, endpoint-semantics guidance, including the limits of an open issue |
+| `xylophone marmalade quasars` | `none`, zero hits, a valid receipt, no evidence |
+| `coerce marmalade` | `partial`, one hit from known-zero, partial evidence |
+
+The last case exercises MCP's automatic fallback when only some query terms
+match. Its valid receipt and allowed authorization do not turn it into an
+exact answer. No-evidence, partial-evidence, and expected-guidance outcomes are
+recorded separately from receipt integrity in `verification/retrieval/summary.json`.
+The original image and original demonstration receipts are preserved.
 
 ## License, authorship, and AI disclosure
 

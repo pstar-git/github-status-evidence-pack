@@ -1,0 +1,40 @@
+[
+  {
+    "id": "known-zero",
+    "query": "coerce null zero",
+    "match": "all",
+    "hitCount": 1,
+    "source": "skills/known-zero/SKILL.md",
+    "includes": "Never coerce null to zero in a report."
+  },
+  {
+    "id": "page-boundary",
+    "query": "Link header capture",
+    "match": "all",
+    "hitCount": 1,
+    "source": "skills/page-boundary/SKILL.md",
+    "includes": "Do not guess next=false from a failed or omitted Link-header capture."
+  },
+  {
+    "id": "endpoint-semantics",
+    "query": "bounty funded",
+    "match": "all",
+    "hitCount": 1,
+    "source": "skills/endpoint-semantics/SKILL.md",
+    "includes": "An open issue is a workflow state. It does not show that a bounty remains funded"
+  },
+  {
+    "id": "no-evidence",
+    "query": "xylophone marmalade quasars",
+    "match": "none",
+    "hitCount": 0
+  },
+  {
+    "id": "partial-match",
+    "query": "coerce marmalade",
+    "match": "partial",
+    "hitCount": 1,
+    "source": "skills/known-zero/SKILL.md",
+    "includes": "Never coerce null to zero in a report."
+  }
+]

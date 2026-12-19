@@ -4,7 +4,7 @@ Copyright 2026 pstar-git contributors
 Licensed under the Apache License, Version 2.0.
 
 The Box export workflow and stdio MCP request pattern in scripts/build.mjs and
-scripts/query.mjs are adapted from examples/windows-node-ci-pack in
+scripts/mcp-client.mjs are adapted from examples/windows-node-ci-pack in
 HiveForensics-AI/knolo-core, revision b3357923004169f7f20873fe5282ff192718eacd,
 licensed under Apache-2.0. Upstream copyright notices remain in LICENSE.
 https://github.com/HiveForensics-AI/knolo-core/tree/b3357923004169f7f20873fe5282ff192718eacd/examples/windows-node-ci-pack
