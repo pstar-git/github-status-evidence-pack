@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "rejected": true,
+  "reason": "MCP rejected a mount with an incorrect byte pin"
+}

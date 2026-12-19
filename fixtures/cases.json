@@ -1,0 +1,668 @@
+[
+  {
+    "name": "complete-pulls-query-ignores-extra-totals",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls?state=all&per_page=100&page=1",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      },
+      "total": 999,
+      "totalCount": 999
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": 2,
+      "completeness": "complete",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "complete-issues-retains-pull-request-items",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/issues",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 21,
+          "title": "Synthetic issue"
+        },
+        {
+          "number": 22,
+          "title": "Synthetic pull request",
+          "pull_request": {
+            "url": "https://api.github.com/repos/synthetic-lab/example-repo/pulls/22"
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": 2,
+      "completeness": "complete",
+      "items": [
+        21,
+        22
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "complete-empty-first-page",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 0,
+      "totalCount": 0,
+      "completeness": "complete",
+      "items": [],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "first-page-has-next",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": true
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "partial",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "last-page-is-only-partial-evidence",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls?page=2",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 2,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "partial",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "next-null-leaves-completeness-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": null
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "next-missing-leaves-completeness-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "page-missing-leaves-completeness-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "page-zero-leaves-completeness-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 0,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "wrong-origin-is-invalid-provenance",
+    "input": {
+      "sourceUrl": "https://api.github.com.example.invalid/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-provenance"
+    }
+  },
+  {
+    "name": "transport-error-despite-http-200",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      },
+      "transportError": "Synthetic connection interrupted"
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "transport-error"
+    }
+  },
+  {
+    "name": "http-403-is-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 403,
+      "body": {
+        "message": "Synthetic denied response"
+      },
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "http-error"
+    }
+  },
+  {
+    "name": "http-404-is-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 404,
+      "body": {
+        "message": "Synthetic missing response"
+      },
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "http-error"
+    }
+  },
+  {
+    "name": "object-body-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": {
+        "items": [
+          {
+            "number": 11
+          }
+        ],
+        "totalCount": 1
+      },
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-body"
+    }
+  },
+  {
+    "name": "null-body-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": null,
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-body"
+    }
+  },
+  {
+    "name": "missing-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "title": "Synthetic missing number"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "boolean-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": true
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "zero-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 0
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "negative-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": -7
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "fractional-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 7.5
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "unsafe-item-number-is-invalid",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 9007199254740992
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "invalid-item"
+    }
+  },
+  {
+    "name": "duplicate-number-on-one-page-is-unknown",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 31
+        },
+        {
+          "number": 31
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "unknown",
+      "pageCount": null,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": null,
+      "reason": "duplicate-number"
+    }
+  },
+  {
+    "name": "query-page-mismatch-preserves-only-page-evidence",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls?page=2",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  },
+  {
+    "name": "invalid-query-page-preserves-only-page-evidence",
+    "input": {
+      "sourceUrl": "https://api.github.com/repos/synthetic-lab/example-repo/pulls?page=not-a-number",
+      "observedAt": "2026-12-19T00:00:00Z",
+      "httpStatus": 200,
+      "body": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "next": false
+      }
+    },
+    "expect": {
+      "state": "known",
+      "pageCount": 2,
+      "totalCount": null,
+      "completeness": "unknown",
+      "items": [
+        11,
+        12
+      ],
+      "reason": "observed-page"
+    }
+  }
+]

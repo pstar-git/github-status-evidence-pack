@@ -1,0 +1,20 @@
+{
+  "node": "v24.11.1",
+  "deterministicImage": true,
+  "byteSha256": "0e76e60dd33f1b63989a0e6489ccb685f26b1b752994f1c9d529ac0b59a49e3c",
+  "stateRoot": "sha256-4395ef50d3338a0aad8920f55f0dea0b8f1ff699c04700d4e3e17f93937f6cd0",
+  "query": "unknown counts",
+  "hitCount": 3,
+  "receiptId": "qr_3db6f6954d05482ebbeeb2fb",
+  "commands": {
+    "rebuild": 0,
+    "query": 0,
+    "receiptExport": 0,
+    "receiptVerify": 0,
+    "receiptCite": 0,
+    "tamperedVerify": 1,
+    "wrongPinQuery": 1,
+    "tests": 0
+  },
+  "limits": "Integrity of this guidance and replay only; no live GitHub state or payout is proven."
+}

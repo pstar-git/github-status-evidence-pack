@@ -1,0 +1,34 @@
+✔ complete-pulls-query-ignores-extra-totals (2.3947ms)
+✔ complete-issues-retains-pull-request-items (0.2056ms)
+✔ complete-empty-first-page (0.114ms)
+✔ first-page-has-next (0.138ms)
+✔ last-page-is-only-partial-evidence (0.1369ms)
+✔ next-null-leaves-completeness-unknown (0.1054ms)
+✔ next-missing-leaves-completeness-unknown (0.1088ms)
+✔ page-missing-leaves-completeness-unknown (0.1142ms)
+✔ page-zero-leaves-completeness-unknown (0.1277ms)
+✔ wrong-origin-is-invalid-provenance (0.2136ms)
+✔ transport-error-despite-http-200 (0.0935ms)
+✔ http-403-is-unknown (0.1335ms)
+✔ http-404-is-unknown (0.0833ms)
+✔ object-body-is-invalid (0.0521ms)
+✔ null-body-is-invalid (0.0534ms)
+✔ missing-item-number-is-invalid (0.0481ms)
+✔ boolean-item-number-is-invalid (0.0518ms)
+✔ zero-item-number-is-invalid (0.0766ms)
+✔ negative-item-number-is-invalid (0.0636ms)
+✔ fractional-item-number-is-invalid (0.0469ms)
+✔ unsafe-item-number-is-invalid (0.0421ms)
+✔ duplicate-number-on-one-page-is-unknown (0.04ms)
+✔ query-page-mismatch-preserves-only-page-evidence (0.0669ms)
+✔ invalid-query-page-preserves-only-page-evidence (0.0528ms)
+✔ CLI accepts a saved envelope and binds the exact input bytes (115.8977ms)
+✔ CLI unsupported envelope fails with exit 2 (109.8776ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.657

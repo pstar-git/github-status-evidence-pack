@@ -1,0 +1,324 @@
+{
+  "fixtureSha256": "a95a1b1ec60b49426e430f45af9ebc3fc52632a085ca4d1793b29d2a0ce052b7",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "complete-pulls-query-ignores-extra-totals",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": 2,
+        "completeness": "complete",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "complete-issues-retains-pull-request-items",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": 2,
+        "completeness": "complete",
+        "items": [
+          21,
+          22
+        ],
+        "reason": "observed-page",
+        "endpoint": "issues"
+      }
+    },
+    {
+      "name": "complete-empty-first-page",
+      "result": {
+        "state": "known",
+        "pageCount": 0,
+        "totalCount": 0,
+        "completeness": "complete",
+        "items": [],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "first-page-has-next",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "partial",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "last-page-is-only-partial-evidence",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "partial",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "next-null-leaves-completeness-unknown",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "next-missing-leaves-completeness-unknown",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "page-missing-leaves-completeness-unknown",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "page-zero-leaves-completeness-unknown",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "wrong-origin-is-invalid-provenance",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-provenance",
+        "endpoint": null
+      }
+    },
+    {
+      "name": "transport-error-despite-http-200",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "transport-error",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "http-403-is-unknown",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "http-error",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "http-404-is-unknown",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "http-error",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "object-body-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-body",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "null-body-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-body",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "missing-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "boolean-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "zero-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "negative-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "fractional-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "unsafe-item-number-is-invalid",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "invalid-item",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "duplicate-number-on-one-page-is-unknown",
+      "result": {
+        "state": "unknown",
+        "pageCount": null,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": null,
+        "reason": "duplicate-number",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "query-page-mismatch-preserves-only-page-evidence",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    },
+    {
+      "name": "invalid-query-page-preserves-only-page-evidence",
+      "result": {
+        "state": "known",
+        "pageCount": 2,
+        "totalCount": null,
+        "completeness": "unknown",
+        "items": [
+          11,
+          12
+        ],
+        "reason": "observed-page",
+        "endpoint": "pulls"
+      }
+    }
+  ]
+}
